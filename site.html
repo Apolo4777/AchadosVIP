@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Achados VIP | As Melhores Ofertas do Dia</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+  </style>
+</head>
+<body class="bg-zinc-950 text-zinc-100 antialiased">
+
+  <!-- Topo / Navegação -->
+  <header class="border-b border-zinc-800 bg-zinc-900/80 backdrop-blur sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="bg-emerald-500 text-zinc-950 font-extrabold px-2.5 py-1 rounded-lg text-lg">%</span>
+        <span class="font-extrabold text-xl tracking-tight">ACHADOS<span class="text-emerald-400">VIP</span></span>
+      </div>
+      <a href="#grupos" class="bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-sm px-4 py-2 rounded-lg transition">
+        Entrar no Grupo
+      </a>
+    </div>
+  </header>
+
+  <!-- Seção Principal (Captura para os Grupos) -->
+  <section id="grupos" class="py-12 md:py-16 px-4 bg-gradient-to-b from-zinc-900 to-zinc-950 border-b border-zinc-800/60">
+    <div class="max-w-3xl mx-auto text-center">
+      <span class="inline-block bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-xs font-semibold px-3 py-1 rounded-full mb-4">
+        🔥 Monitoramento diário de preços reais
+      </span>
+      <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight leading-tight mb-4">
+        Pare de pagar caro. Receba as melhores promoções direto no celular.
+      </h1>
+      <p class="text-zinc-400 text-base md:text-lg mb-8 max-w-2xl mx-auto">
+        Filtramos diariamente cupons, bugs de preço e ofertas relâmpago da <strong>Shopee, Amazon e Mercado Livre</strong>. 100% gratuito e sem spam.
+      </p>
+
+      <!-- Botões dos Grupos (TROQUE OS LINKS AQUI) -->
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="https://chat.whatsapp.com/SEU_LINK_AQUI" target="_blank" rel="noopener noreferrer"
+           class="flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-extrabold text-base px-8 py-4 rounded-xl shadow-lg shadow-emerald-500/20 transition transform hover:-translate-y-0.5">
+          <span>📲 Entrar no Grupo do WhatsApp</span>
+        </a>
+        <a href="https://t.me/SEU_CANAL_AQUI" target="_blank" rel="noopener noreferrer"
+           class="flex items-center justify-center gap-2 bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-base px-8 py-4 rounded-xl border border-zinc-700 transition">
+          <span>✈️ Canal no Telegram</span>
+        </a>
+      </div>
+      <p class="text-xs text-zinc-500 mt-4">Grupo silencioso: apenas administradores enviam ofertas selecionadas.</p>
+    </div>
+  </section>
+
+  <!-- Vitrine de Ofertas -->
+  <main class="max-w-6xl mx-auto px-4 py-12">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+      <div>
+        <h2 class="text-2xl font-bold">Destaques de Hoje</h2>
+        <p class="text-sm text-zinc-400">Clique no botão para abrir a oferta direto na loja oficial</p>
+      </div>
+
+      <!-- Filtros por Loja -->
+      <div class="flex flex-wrap gap-2" id="filtros">
+        <button onclick="filtrar('todas')" class="filtro-btn active bg-emerald-500 text-zinc-950 font-semibold text-sm px-4 py-2 rounded-lg transition">Todas</button>
+        <button onclick="filtrar('Shopee')" class="filtro-btn bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-semibold text-sm px-4 py-2 rounded-lg transition">Shopee</button>
+        <button onclick="filtrar('Amazon')" class="filtro-btn bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-semibold text-sm px-4 py-2 rounded-lg transition">Amazon</button>
+        <button onclick="filtrar('Mercado Livre')" class="filtro-btn bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-semibold text-sm px-4 py-2 rounded-lg transition">Mercado Livre</button>
+      </div>
+    </div>
+
+    <!-- Grid onde os produtos aparecem automaticamente -->
+    <div id="grid-ofertas" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Os cards são gerados pelo JavaScript logo abaixo -->
+    </div>
+  </main>
+
+  <!-- Rodapé Obrigatório para Programas de Afiliados -->
+  <footer class="border-t border-zinc-800 bg-zinc-900/50 py-10 px-4 mt-12">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6 text-sm text-zinc-400">
+      <div class="max-w-2xl text-center md:text-left">
+        <p class="font-semibold text-zinc-200 mb-1">Aviso de Transparência</p>
+        <p class="text-xs leading-relaxed">
+          Participamos de programas de afiliados (Amazon Associados, Shopee e Mercado Livre). Ao comprar através dos links divulgados nesta página ou em nossos grupos, podemos receber uma pequena comissão sem nenhum custo adicional para você. Os preços e estoques podem sofrer alteração a qualquer momento conforme a loja.
+        </p>
+      </div>
+      <div class="flex gap-4 text-xs">
+        <button onclick="document.getElementById('modal-privacidade').classList.remove('hidden')" class="underline hover:text-white">
+          Política de Privacidade
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Simples de Política de Privacidade -->
+  <div id="modal-privacidade" class="hidden fixed inset-0 bg-black/80 flex items-center justify-center p-4 z-50">
+    <div class="bg-zinc-900 border border-zinc-700 rounded-2xl max-w-lg w-full p-6">
+      <h3 class="text-lg font-bold mb-3">Política de Privacidade</h3>
+      <p class="text-xs text-zinc-300 leading-relaxed mb-4">
+        Este site atua exclusivamente como vitrine de curadoria de ofertas. Não coletamos dados bancários, senhas ou informações sensíveis de pagamento. Todas as transações comerciais são processadas diretamente nos ambientes seguros das lojas parceiras (Amazon, Shopee, Mercado Livre, entre outras).
+      </p>
+      <button onclick="document.getElementById('modal-privacidade').classList.add('hidden')" class="w-full bg-emerald-500 text-zinc-950 font-bold py-2.5 rounded-lg text-sm">
+        Fechar
+      </button>
+    </div>
+  </div>
+
+  <!-- BANCO DE OFERTAS (VOCÊ SÓ EDITA AQUI PARA ADICIONAR/TROCAR PRODUTOS) -->
+  <script>
+    const ofertas = [
+      {
+        loja: "Amazon",
+        desconto: "32% OFF",
+        titulo: "Echo Pop (Última geração) | Smart speaker compacto com som envolvente e Alexa",
+        precoAntigo: "R$ 349,00",
+        precoAtual: "R$ 236,55",
+        cupom: "",
+        imagem: "https://m.media-amazon.com/images/I/61V5FRUgX8L._AC_SL1000_.jpg",
+        link: "https://www.amazon.com.br/"
+      },
+      {
+        loja: "Shopee",
+        desconto: "45% OFF",
+        titulo: "Fone de Ouvido Bluetooth Sem Fio TWS Esportivo com Display LED e Case Carregadora",
+        precoAntigo: "R$ 89,90",
+        precoAtual: "R$ 49,90",
+        cupom: "ACHADOS10",
+        imagem: "https://down-br.img.susercontent.com/file/br-11134207-7r98o-lm1x9z0z0z0z00",
+        link: "https://shopee.com.br/"
+      },
+      {
+        loja: "Mercado Livre",
+        desconto: "28% OFF",
+        titulo: "Parafusadeira e Furadeira Sem Fio 12V Bivolt com Maleta e Kit de Bits",
+        precoAntigo: "R$ 249,00",
+        precoAtual: "R$ 179,90",
+        cupom: "",
+        imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_945234-MLB71234567890_082023-F.webp",
+        link: "https://www.mercadolivre.com.br/"
+      }
+    ];
+
+    function renderizarOfertas(filtro = 'todas') {
+      const grid = document.getElementById('grid-ofertas');
+      grid.innerHTML = '';
+
+      const filtradas = filtro === 'todas' ? ofertas : ofertas.filter(o => o.loja === filtro);
+
+      filtradas.forEach(item => {
+        const badgeCupom = item.cupom
+          ? `<div class="mt-2 bg-zinc-800/80 border border-dashed border-emerald-500/50 rounded-lg px-3 py-1.5 flex items-center justify-between text-xs">
+               <span class="text-zinc-400">Cupom: <strong class="text-emerald-400">${item.cupom}</strong></span>
+               <button onclick="navigator.clipboard.writeText('${item.cupom}'); this.innerText='Copiado!'" class="text-zinc-200 hover:text-white font-semibold underline">Copiar</button>
+             </div>`
+          : '';
+
+        grid.innerHTML += `
+          <div class="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden flex flex-col justify-between hover:border-zinc-700 transition">
+            <div>
+              <div class="relative bg-white h-52 flex items-center justify-center p-4">
+                <span class="absolute top-3 left-3 bg-zinc-950 text-white text-xs font-bold px-2.5 py-1 rounded-md">${item.loja}</span>
+                <span class="absolute top-3 right-3 bg-emerald-500 text-zinc-950 text-xs font-extrabold px-2.5 py-1 rounded-md">${item.desconto}</span>
+                <img src="${item.imagem}" alt="${item.titulo}" onerror="this.src='https://placehold.co/400x300/18181b/a1a1aa?text=Foto+do+Produto'" class="max-h-full max-w-full object-contain">
+              </div>
+              <div class="p-5">
+                <h3 class="font-semibold text-zinc-100 text-sm line-clamp-2 mb-3">${item.titulo}</h3>
+                <div class="flex items-baseline gap-2">
+                  <span class="text-xs text-zinc-500 line-through">${item.precoAntigo}</span>
+                  <span class="text-2xl font-extrabold text-emerald-400">${item.precoAtual}</span>
+                </div>
+                ${badgeCupom}
+              </div>
+            </div>
+            <div class="p-5 pt-0">
+              <a href="${item.link}" target="_blank" rel="noopener noreferrer"
+                 class="block w-full text-center bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold py-3 rounded-xl text-sm transition">
+                Pegar Oferta →
+              </a>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function filtrar(loja) {
+      document.querySelectorAll('.filtro-btn').forEach(btn => {
+        btn.classList.remove('bg-emerald-500', 'text-zinc-950');
+        btn.classList.add('bg-zinc-800', 'text-zinc-300');
+      });
+      event.target.classList.remove('bg-zinc-800', 'text-zinc-300');
+      event.target.classList.add('bg-emerald-500', 'text-zinc-950');
+      renderizarOfertas(loja);
+    }
+
+    renderizarOfertas();
+  </script>
+</body>
+</html>
